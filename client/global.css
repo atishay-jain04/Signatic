@@ -1,0 +1,179 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * ISL Translator App Theme
+   * Dark mode design with blue gradients and orange accents
+   */
+  :root {
+    /* App is dark by default */
+    --background: 220 13% 7%; /* Very dark grey #121212 */
+    --foreground: 0 0% 100%; /* White text */
+
+    --card: 220 13% 9%; /* Slightly lighter card background */
+    --card-foreground: 0 0% 100%;
+
+    --popover: 220 13% 9%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 200 100% 50%; /* Bright blue for primary elements */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 13% 15%; /* Dark grey for secondary */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 13% 15%;
+    --muted-foreground: 0 0% 60%; /* Light grey for muted text */
+
+    --accent: 28 100% 47%; /* Orange accent #E47107 */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 20%; /* Dark border */
+    --input: 220 13% 20%;
+    --ring: 200 100% 50%; /* Blue ring */
+
+    --radius: 0.75rem; /* More rounded corners */
+
+    /* ISL App specific colors */
+    --cyan-scan: 180 100% 70%; /* Cyan for scan overlay */
+    --profile-blue: 200 100% 50%;
+    --notification-badge: 180 100% 70%;
+    --activity-grey: 0 0% 58%; /* #949494 */
+    --timestamp-grey: 0 0% 36%; /* #5C5C5C */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  /* Mobile-first responsive design */
+  html {
+    @apply h-full;
+    /* Prevent zoom on iOS */
+    -webkit-text-size-adjust: 100%;
+    /* Smooth scrolling */
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply h-full overflow-x-hidden;
+    /* Prevent bounce scrolling on iOS */
+    overscroll-behavior: none;
+    /* Better touch scrolling */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Ensure the app fills the screen on mobile */
+  #root {
+    @apply h-full min-h-screen;
+    /* Support for safe areas on mobile devices */
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Mobile viewport optimizations */
+  @supports (height: 100dvh) {
+    #root {
+      min-height: 100dvh;
+    }
+  }
+
+  /* Touch targets should be at least 44x44px */
+  button, a, input, select, textarea {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Better tap targets for mobile */
+  .touch-target {
+    @apply relative;
+  }
+
+  .touch-target::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+  }
+}
+
+@layer components {
+  /* Gradient utilities for translation cards */
+  .gradient-blue {
+    background: linear-gradient(135deg, #1400FF 0%, #00B2FF 30%, #54E0FF 70%);
+  }
+  
+  .gradient-translate {
+    background: linear-gradient(135deg, #5440E3 0%, #E26BCE 50%, #FF7B7B 100%);
+  }
+  
+  /* ISL-specific component styles */
+  .translation-card {
+    @apply rounded-lg shadow-lg relative overflow-hidden;
+    background: linear-gradient(135deg, #1400FF 0%, #00B2FF 30%, #54E0FF 70%);
+  }
+  
+  .friend-activity-item {
+    @apply flex items-center justify-between py-3 sm:py-4 border-b border-border/10;
+  }
+  
+
+  
+  .scan-overlay {
+    @apply absolute inset-0 bg-black/80 flex items-center justify-center;
+  }
+  
+  .scan-frame {
+    @apply border-2 border-cyan-400 rounded-lg;
+    border-color: hsl(var(--cyan-scan));
+  }
+
+  /* Mobile-specific utilities */
+  .mobile-container {
+    @apply max-w-md mx-auto;
+  }
+  
+  .mobile-padding {
+    @apply px-4 sm:px-6 md:px-8;
+  }
+  
+  .mobile-text {
+    @apply text-sm sm:text-base;
+  }
+  
+  .mobile-button {
+    @apply min-w-[44px] min-h-[44px] touch-target;
+  }
+  
+  /* Responsive breakpoint utilities */
+  @media (max-width: 374px) {
+    .xs-hide {
+      display: none;
+    }
+  }
+  
+  /* High DPI display optimizations */
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .translation-card {
+      transform: translateZ(0);
+    }
+  }
+}
